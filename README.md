@@ -4,6 +4,8 @@
 
 **Live:** [atelier-dekant.vercel.app](https://atelier-dekant.vercel.app) · **Source code:** private, available on request · **Demo admin:** see [Try the admin panel](#try-the-admin-panel)
 
+
+
 ![Home page](screenshots/home.jpg)
 
 ---
@@ -17,7 +19,8 @@
 - **"Parfem nedelje"** — every Monday a well-rated perfume in stock is 10% off until the next Monday (Belgrade time), with a live countdown. Nothing is stored: the pick is a rendezvous hash of the week and the perfume ID, so the shop, the product page and the order check always agree and the pick doesn't move when other perfumes sell out.
 - **Advent calendar** (`/adventski-kalendar`, and a card on the home page December 1–24) — a New Year night scene (twinkling garland, baubles, fireworks, a countdown to midnight on January 1, confetti when today's door opens) with 24 doors that swing open: every day one perfume is 15% off for that day only, picked like the weekly deal and never the weekly perfume. Earlier doors show what was behind them, later ones say when they open.
 - **"Never at a loss" profit guard** — every order is priced on the server by one function that the cart also calls for its total, so the cart never shows a number the order won't keep. Promotions only pick perfumes that stay profitable at their discount (decant cost from the admin price calculator, or a safe 74% of the price when no cost is entered), no line is sold below its cost, and if stacked discounts would still lose money the coupon is cut first and free shipping dropped last. A changed total is never charged silently: the order asks the customer to confirm.
-- **Admin > Akcije** — the owner chooses the 5 bottles in the home page shop window (or lets the site / the dice choose), switches the weekly deal and the advent calendar on or off, sets their discounts, and picks the perfume for any week or advent day by hand or with a "random" button; each perfume shows the biggest discount it can take without a loss, and the server refuses more.
+- **Top parfemi** (`/top-parfemi`, and a podium on the home page: number 1 on a velvet throne, 2 and 3 on lower steps) — like the Fragrantica Community Awards: per year the categories Women's, Men's, Unisex, Niche, Men's favourite women's and Women's favourite men's, each with the full top 10 at the real places: perfumes the shop sells link to their page with the price, the others are shown by name with "Trenutno nije na stanju" (currently out of stock); once the owner adds such a perfume to the shop under the same name it links up by itself, with its real image. Every place lights up on hover, like the shop cards. The owner fills them in the admin by pasting the list copied from Fragrantica: places and perfumes are recognised and matched to the catalog automatically; plus an automatic "best rated of all time" list from the Fragrantica rating and vote count (a vote-weighted average, at most two per brand).
+- **Admin > Akcije** — the owner chooses the 5 bottles in the home page shop window (or lets the site / the dice choose), switches the weekly deal and the advent calendar on or off, sets their discounts, picks the perfume for any week or advent day by hand or with a "random" button, and keeps the yearly top lists; each perfume shows the biggest discount it can take without a loss, and the server refuses more.
 - **Gift vouchers** (`/poklon-vaucer`) — 2.000 / 3.000 / 5.000 RSD, bought like a product and paid by IPS transfer; the code is created and emailed as a gift card only when the admin marks the order paid. It works as a prepaid balance in the cart (perfumes and shipping, several orders, 12 months), redeemed under a row lock and given back if an order is cancelled.
 - **Product page extras** — "Isprskaj" (a spray of mist from the bottle with the main accords drifting up), "Kako se miris menja" (a slider through the hours after spraying: opening, heart, base), one-tap questions for the AI advisor, and **"Za tebe X%"**: a taste match computed in the browser only, from what the visitor looked at, put in the cart or wishlist, the quiz and their shelf (cosine over accords), also as a small heart on shop cards for strong matches.
 - **"Moja polica"** — the account page shows every perfume the customer has received as bottles on a shelf, with 👍/👎 (which also tune the taste match), collection badges and a suggestion from what they liked.
@@ -61,8 +64,10 @@
 | ![Gift voucher](screenshots/gift-voucher.jpg) | ![Cart](screenshots/cart.jpg) |
 | **Discovery bundles** | **Scent quiz** |
 | ![Bundles](screenshots/bundles.jpg) | ![Quiz](screenshots/quiz.jpg) |
-| **Brand index** | **Newsletter — 5% welcome code** |
-| ![Brands](screenshots/brands.jpg) | ![Newsletter](screenshots/newsletter.jpg) |
+| **Top parfemi** | **Brand index** |
+| ![Top perfumes](screenshots/top-perfumes.jpg) | ![Brands](screenshots/brands.jpg) |
+| **Newsletter — 5% welcome code** | |
+| ![Newsletter](screenshots/newsletter.jpg) | |
 | **Admin — Akcije: home page shop window** | **Admin — Akcije: weekly deal planner** |
 | ![Admin shop window](screenshots/admin-shop-window.jpg) | ![Admin weekly deal](screenshots/admin-weekly.jpg) |
 | **Admin — orders** (sample data) | **Admin — coupons** (codes hidden) |
@@ -123,6 +128,8 @@
 
 **Instant payments by the spec.** `features/orders/lib/ips-qr.ts` builds the NBS IPS QR payload, validates the bank account with ISO 7064 MOD 97-10, and refuses to generate a code for an invalid account — a wrong digit would otherwise send money to the wrong place.
 
+
+
 ## Try the admin panel
 
 A read-only demo account shows the full admin panel. Everything works for browsing; any change is rejected by the server, and customer names, phone numbers, emails and addresses are masked.
@@ -134,7 +141,7 @@ A read-only demo account shows the full admin panel. Everything works for browsi
 ## Tests
 
 ```
-✓ unit  170 tests — pricing, profit guard (never negative), coupons, gift vouchers, shipping, bundles, IPS QR, rating matching, demo masking, reviews, brands, stock alerts, tracking, server image processing, bot filter, robots.txt, search, low-stock report, order emails, quiz, weekly deal, advent calendar, admin promotion and shop window picks, blind box, loyalty, decant duration, duel, occasions, taste match, shelf, scent timeline, newsletter
+✓ unit  178 tests — pricing, profit guard (never negative), coupons, gift vouchers, shipping, bundles, IPS QR, rating matching, demo masking, reviews, brands, stock alerts, tracking, server image processing, bot filter, robots.txt, search, low-stock report, order emails, quiz, weekly deal, advent calendar, admin promotion and shop window picks, top lists (categories, perfumes outside the range, paste import), blind box, loyalty, decant duration, duel, occasions, taste match, shelf, scent timeline, newsletter
 ✓ e2e    28 tests — search (exact and misspelled), quiz to a bundle in the cart, blind box to the cart, duel, occasion page, full purchase flow (product → cart → coupon → checkout as a gift → confirmation), gift voucher checkout without an address, advent door, spray and scent timeline, newsletter code, the product page's floating cart bar, scroll reveal, 404 — desktop and mobile
 ```
 
