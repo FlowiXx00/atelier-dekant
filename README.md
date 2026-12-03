@@ -16,7 +16,7 @@
 - **Search that forgives typos** — exact matches first, then spelling by ear and typos ("sovaz" → Sauvage, "šanel" → Chanel, "aventis" → Aventus), plus shortcuts like YSL; the same ranking in the header and the shop.
 - **Discovery bundles** — curated sets plus a *build-your-own* bundle (3–5 perfumes, tiered discount) that the server re-prices from live data.
 - **Scent quiz** — four questions while a decant vial fills in the colour of the chosen scents, then the best match with a percentage and reasons (weighted accord matching, gender fit, budget), the top three as a one-click discovery bundle, and a 1080×1920 **Instagram story card** of the result (generated with `next/og`, shared through the phone's share sheet).
-- **"Parfem nedelje"** — every Monday a well-rated perfume in stock is 10% off until the next Monday (Belgrade time), with a live countdown. Nothing is stored: the pick is a rendezvous hash of the week and the perfume ID, so the shop, the product page and the order check always agree and the pick doesn't move when other perfumes sell out.
+- **"Parfem nedelje"** — every Monday a well-rated perfume in stock is 10% off until the next Monday (Belgrade time), shown on a lit showroom pedestal with a live day / hour / minute countdown. Nothing is stored: the pick is a rendezvous hash of the week and the perfume ID, so the shop, the product page and the order check always agree and the pick doesn't move when other perfumes sell out.
 - **Advent calendar** (`/adventski-kalendar`, and a card on the home page December 1–24) — a New Year night scene (twinkling garland, baubles, fireworks, a countdown to midnight on January 1, confetti when today's door opens) with 24 doors that swing open: every day one perfume is 15% off for that day only, picked like the weekly deal and never the weekly perfume. Earlier doors show what was behind them, later ones say when they open.
 - **"Never at a loss" profit guard** — every order is priced on the server by one function that the cart also calls for its total, so the cart never shows a number the order won't keep. Promotions only pick perfumes that stay profitable at their discount (decant cost from the admin price calculator, or a safe 74% of the price when no cost is entered), no line is sold below its cost, and if stacked discounts would still lose money the coupon is cut first and free shipping dropped last. A changed total is never charged silently: the order asks the customer to confirm.
 - **Top parfemi** (`/top-parfemi`, and a podium on the home page: number 1 on a velvet throne, 2 and 3 on lower steps) — like the Fragrantica Community Awards: per year the categories Women's, Men's, Unisex, Niche, Men's favourite women's and Women's favourite men's, each with the full top 10 at the real places: perfumes the shop sells link to their page with the price, the others are shown by name with "Trenutno nije na stanju" (currently out of stock); once the owner adds such a perfume to the shop under the same name it links up by itself, with its real image. Every place lights up on hover, like the shop cards. The owner fills them in the admin by pasting the list copied from Fragrantica: places and perfumes are recognised and matched to the catalog automatically; plus an automatic "best rated of all time" list from the Fragrantica rating and vote count (a vote-weighted average, at most two per brand).
@@ -38,7 +38,9 @@
 - **After-sale emails** — a daily Vercel Cron job asks for a review a few days after delivery and emails the owner which bottles are running out; guest orders join the customer's account automatically once they sign in with the same confirmed email.
 - **AI assistant** (Claude) — a shopping advisor chat on the storefront and "fill notes from a screenshot" in the admin.
 - **Motion** — scroll reveal with a cascade for cards, a soft page transition on navigation, a counting total, price "pop" when the volume changes, animated nav underline and button shine; no animation library, never delays the first paint and fully off with "reduce motion".
-- **Production details** — dynamic Open Graph images per product, JSON-LD structured data, per-page metadata and canonicals, sitemap, consent-gated analytics with withdrawable consent, Serbian consumer-law pages (terms, privacy, cookies, withdrawal form), custom 404/500 pages, loading skeletons, transactional email.
+- **"Kako nastaje dekant"** — the About page shows how a decant is made as a small animation drawn in code: the cap comes off the original bottle, a pipette takes the perfume and drips it through a funnel into a 10 ml glass vial, which gets its atomizer. SVG and one 11-second CSS timeline, a few KB instead of a 1.9 MB photo; it pauses off screen and shows the finished decant and the steps as a list with "reduce motion".
+- **Logo as code** — the mark (an arched niche with a decant and a sparkle) and the Bodoni Moda wordmark, outlined into SVG paths, are one React component used by the header, footer, admin, favicon, app icons and the generated share cards: no image files, sharp at any size, and it follows the light or dark theme.
+- **Production details** — dynamic Open Graph images per product, JSON-LD structured data, per-page metadata and canonicals, sitemap, consent-gated analytics with withdrawable consent, Serbian consumer-law pages (terms, privacy, cookies, withdrawal form), help pages in one calm template (how to buy as numbered steps, an FAQ accordion that works without JavaScript, the key deadlines and prices up front), custom 404/500 pages, loading skeletons, transactional email.
 
 ### Lighthouse (mobile, simulated slow 4G)
 
@@ -66,8 +68,8 @@
 | ![Bundles](screenshots/bundles.jpg) | ![Quiz](screenshots/quiz.jpg) |
 | **Top parfemi** | **Brand index** |
 | ![Top perfumes](screenshots/top-perfumes.jpg) | ![Brands](screenshots/brands.jpg) |
-| **Newsletter — 5% welcome code** | |
-| ![Newsletter](screenshots/newsletter.jpg) | |
+| **Newsletter — 5% welcome code** | **About — "Kako nastaje dekant", drawn in code** |
+| ![Newsletter](screenshots/newsletter.jpg) | ![How a decant is made](screenshots/about.jpg) |
 | **Admin — Akcije: home page shop window** | **Admin — Akcije: weekly deal planner** |
 | ![Admin shop window](screenshots/admin-shop-window.jpg) | ![Admin weekly deal](screenshots/admin-weekly.jpg) |
 | **Admin — orders** (sample data) | **Admin — coupons** (codes hidden) |
@@ -141,7 +143,7 @@ A read-only demo account shows the full admin panel. Everything works for browsi
 ## Tests
 
 ```
-✓ unit  178 tests — pricing, profit guard (never negative), coupons, gift vouchers, shipping, bundles, IPS QR, rating matching, demo masking, reviews, brands, stock alerts, tracking, server image processing, bot filter, robots.txt, search, low-stock report, order emails, quiz, weekly deal, advent calendar, admin promotion and shop window picks, top lists (categories, perfumes outside the range, paste import), blind box, loyalty, decant duration, duel, occasions, taste match, shelf, scent timeline, newsletter
+✓ unit  179 tests — pricing, profit guard (never negative), coupons, gift vouchers, shipping, bundles, IPS QR, rating matching, demo masking, reviews, brands, stock alerts, tracking, server image processing, bot filter, robots.txt, search, low-stock report, order emails, quiz, weekly deal, advent calendar, admin promotion and shop window picks, top lists (categories, perfumes outside the range, paste import), blind box, loyalty, decant duration, duel, occasions, taste match, shelf, scent timeline, newsletter
 ✓ e2e    28 tests — search (exact and misspelled), quiz to a bundle in the cart, blind box to the cart, duel, occasion page, full purchase flow (product → cart → coupon → checkout as a gift → confirmation), gift voucher checkout without an address, advent door, spray and scent timeline, newsletter code, the product page's floating cart bar, scroll reveal, 404 — desktop and mobile
 ```
 
