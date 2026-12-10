@@ -46,10 +46,10 @@
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
-| Home | 92 | 100 | 100 | 100 |
-| Shop (1,264 products) | 81 | 100 | 100 | 100 |
-| Product | 88 | 100 | 100 | 100 |
-| Bundles | 100 | 100 | 100 | 100 |
+| Home | 89 | 100 | 100 | 100 |
+| Shop (1,266 products) | 94 | 100 | 100 | 100 |
+| Product | 97 | 100 | 100 | 100 |
+| Bundles | 97 | 100 | 100 | 100 |
 
 ## Screenshots
 
