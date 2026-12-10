@@ -53,7 +53,7 @@
 
 ## Screenshots
 
-| Shop | Product page ("Za tebe 71%", advent price) |
+| Shop | Product page ("Za tebe 91%", advent price) |
 | --- | --- |
 | ![Shop](screenshots/shop.jpg) | ![Product page](screenshots/product.jpg) |
 | **Quick view** | **Search that forgives typos** |
@@ -90,7 +90,7 @@
 | --- | --- |
 | Framework | **Next.js 16** (App Router, Server Components, Route Handlers, `after()`), **React 19**, **TypeScript** (strict, `exactOptionalPropertyTypes`) |
 | Database & auth | **Supabase** — Postgres, Row Level Security, RPC functions, Auth, Storage |
-| Styling | CSS Modules with a design-token system (dark/light themes) |
+| Styling | CSS Modules with a design-token system (light/dark themes); Cormorant Garamond + Inter, self-hosted with `next/font` |
 | Email | Resend (HTTP API) |
 | AI | Anthropic Claude API |
 | Images | `next/image`, `next/og` + `sharp` |
@@ -114,11 +114,11 @@
 
 **Caching that stays correct.** The catalog, decant costs and promotion settings are cached with `unstable_cache` under one tag; every admin save calls `revalidateTag`, so the shop is fast for visitors and still updates instantly. The weekly and advent picks are computed on read from the cached data, so they switch exactly at midnight. The 60 most popular product pages are prebuilt; the rest render on first visit and are then cached.
 
-**A 1,264-product shop that stays light.** The shop page ships only the first 24 products in its HTML (same "recommended" order the client uses, so nothing jumps); the full catalog streams in from a CDN-cached JSON route shared with search, the quiz and the wishlist. That cut the shop's HTML from ~1.5 MB to ~100 KB. The list carries only what cards and filters need (no notes, one image); the quick view fetches one perfume's notes when it opens.
+**A 1,266-product shop that stays light.** The shop page ships only the first 24 products in its HTML (same "recommended" order the client uses, so nothing jumps); the full catalog streams in from a CDN-cached JSON route shared with search, the quiz and the wishlist. That cut the shop's HTML from ~1.5 MB to ~100 KB. The list carries only what cards and filters need (no notes, one image); the quick view fetches one perfume's notes when it opens.
 
 **Image processing done once, on the server.** Product photos come from many sources, often on white backgrounds. A flood-fill algorithm removes the background, crops the bottle and estimates the liquid color for the decant animation. It used to run in every visitor's browser (in a **Web Worker** with `OffscreenCanvas`, which already cut the shop's Total Blocking Time from ~670 ms to ~200 ms). Now the same pixel code runs **once per image on the server** with `sharp` when a perfume is saved (`render-cutout.ts`), and the shop shows the finished WebP straight from Storage.
 
-**Search by ear.** Shoppers here often type perfume names the way they say them. `search.ts` maps French, Italian and English spellings and Serbian phonetics onto one sound key and falls back to a bounded edit distance — but only when a plain match finds nothing, so a correct query behaves like a plain search. On the 1,264-product catalog a query takes a few milliseconds.
+**Search by ear.** Shoppers here often type perfume names the way they say them. `search.ts` maps French, Italian and English spellings and Serbian phonetics onto one sound key and falls back to a bounded edit distance — but only when a plain match finds nothing, so a correct query behaves like a plain search. On the 1,266-product catalog a query takes a few milliseconds.
 
 **Rate limits that hold on serverless.** In-memory counters reset on every cold start and differ per instance, so the AI chat's daily cap and the coupon and voucher brute-force limits live in Postgres (`hit_rate_limit`, one atomic upsert), keyed by an HMAC of the IP rather than the IP itself.
 
@@ -143,7 +143,7 @@ A read-only demo account shows the full admin panel. Everything works for browsi
 ## Tests
 
 ```
-✓ unit  179 tests — pricing, profit guard (never negative), coupons, gift vouchers, shipping, bundles, IPS QR, rating matching, demo masking, reviews, brands, stock alerts, tracking, server image processing, bot filter, robots.txt, search, low-stock report, order emails, quiz, weekly deal, advent calendar, admin promotion and shop window picks, top lists (categories, perfumes outside the range, paste import), blind box, loyalty, decant duration, duel, occasions, taste match, shelf, scent timeline, newsletter
+✓ unit  183 tests — pricing, profit guard (never negative), coupons, gift vouchers, shipping, bundles, IPS QR, rating matching, demo masking, reviews, brands, stock alerts, tracking, server image processing, bot filter, robots.txt, search, low-stock report, order emails, quiz, weekly deal, advent calendar, admin promotion and shop window picks, top lists (categories, perfumes outside the range, paste import), blind box, loyalty, decant duration, duel, occasions, taste match, shelf, scent timeline, newsletter, header navigation
 ✓ e2e    28 tests — search (exact and misspelled), quiz to a bundle in the cart, blind box to the cart, duel, occasion page, full purchase flow (product → cart → coupon → checkout as a gift → confirmation), gift voucher checkout without an address, advent door, spray and scent timeline, newsletter code, the product page's floating cart bar, scroll reveal, 404 — desktop and mobile
 ```
 
